@@ -1,0 +1,28 @@
+{
+  "name": "silug-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "scripts": {
+    "dev": "nuxt dev --host 127.0.0.1 --port 3100",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview --host 127.0.0.1 --port 3100",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@lucide/vue": "^1.85.0",
+    "@nuxtjs/i18n": "^10.7.0",
+    "@tailwindcss/vite": "^4.3.0",
+    "motion": "^14.14.0",
+    "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vue-tsc": "^3.1.0"
+  }
+}
