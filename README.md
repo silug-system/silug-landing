@@ -4,7 +4,7 @@ A local rebuild of [Silug System](https://silugsystem.com), built with Nuxt 4, V
 
 ## Run
 
-Use Node.js 22 or newer and pnpm 12.
+Use Node.js 22.18 or newer and pnpm 12.
 
 ```sh
 pnpm install
@@ -23,6 +23,8 @@ pnpm preview
 
 For a static export, use `pnpm generate`. Output is in `.output/public`.
 
+See [SEO.md](SEO.md) for canonical domain settings, indexing, crawl files and deployment checks. See [CONTRIBUTING.md](CONTRIBUTING.md) for Husky, Conventional Commits and validation commands.
+
 ## Pages and language
 
 French is the default, independent of browser language. English routes use `/en`. The language switch preserves the current page. Translation dictionaries are in `i18n/locales`. Light/dark preferences are saved locally and restored before the page renders.
@@ -33,11 +35,13 @@ The capability strip uses the page's neutral background in both themes. Theme ch
 
 The four hero sections use the supplied Vue Bits Topography renderer with explicit performance limits. Desktop rendering is capped at 24 FPS with an 8,000-cell terrain target and a maximum 960 × 540 canvas. Mobile rendering is capped at 15 FPS with a 4,000-cell target and a maximum 480 × 400 canvas. Actual canvas dimensions can be smaller depending on viewport size. Bloom, depth-of-field, mouse picking/sculpting and parallax are disabled. A timer schedules only the permitted animation frames rather than rendering at the display refresh rate.
 
-The renderer is loaded on first visibility and pauses while scrolling, offscreen, during theme transitions and when the tab is hidden. Pausing cancels queued frames and timers. Unmounting disposes observers, listeners and GPU resources. A precomputed contour SVG is shown while the renderer loads, when WebGL is unavailable, for reduced-motion preferences, or without JavaScript. The terrain follows the light/dark palette.
+The renderer is loaded on first visibility after page load and an idle opportunity and pauses while scrolling, offscreen, during theme transitions and when the tab is hidden. Pausing cancels queued frames and timers. Unmounting disposes observers, listeners and GPU resources. A precomputed contour SVG is shown while the renderer loads, when WebGL is unavailable, for reduced-motion preferences, or without JavaScript. The terrain follows the light/dark palette.
 
 The top announcement bar presents the SILUG XP prelaunch offer and its end date, with a localized link to the reservation page's offer details.
 
 The offer panel has a restrained accent border, discount label and larger body text. Following the banner link adds a soft outline around this panel. Both languages present the discount, unit price, quantity, region and end date directly in Silug's voice.
+
+Scrollbars use a thin, transparent track. Their thumb appears during scrolling, with scroll keys or when the pointer approaches the edge, then fades after 900 ms of inactivity. One-pixel browser rounding adjustments do not restart that timer. Forced-color preferences retain the native accessible scrollbar colors.
 
 | Page | French | English |
 | --- | --- | --- |
@@ -50,7 +54,7 @@ The original `/home-1`, `/réservation`, and `/vidéos` paths redirect to their 
 
 ## Reservation handling
 
-The reservation page validates the original six fields and optional newsletter preference, prepares a reviewable summary, and lets visitors copy it. The final link opens the existing official Silug reservation form. No request is sent from this project, no payment is collected, and the summary is not a confirmed reservation. Information entered in the preparation form is held only in page memory. Connecting direct submission requires an authorized form/email backend; no undocumented GoDaddy endpoint is reused.
+The reservation page validates the six contact/order fields, optional additional comments and newsletter preference, prepares a reviewable summary, and lets visitors copy it. The final link opens the existing official Silug reservation form. No request is sent from this project, no payment is collected, and the summary is not a confirmed reservation. Information entered in the preparation form is held only in page memory. Connecting direct submission requires an authorized form/email backend; no undocumented GoDaddy endpoint is reused.
 
 ## Content and source notes
 

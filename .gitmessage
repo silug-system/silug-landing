@@ -1,0 +1,13 @@
+# <type>(<scope>): <short imperative summary>
+#
+# Types: feat, fix, perf, refactor, docs, test, build, ci, chore, revert
+# Example: feat(form): add additional comments to reservation requests
+# Keep the subject and each body/footer line within 100 characters.
+#
+# Explain why the change is needed, then describe the resulting behavior.
+#
+# Validation:
+# - Describe the checks that were run.
+#
+# Refs: #issue
+# BREAKING CHANGE: Describe any incompatible change when applicable.

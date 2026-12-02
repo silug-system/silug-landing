@@ -10,7 +10,12 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview --host 127.0.0.1 --port 3100",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "prepare": "node .husky/install.mjs",
+    "typecheck": "nuxt typecheck",
+    "assets:generate": "node scripts/generate-assets.mjs",
+    "test:seo": "node --test tests/seo.test.mjs",
+    "test:commits": "node --test tests/commits.test.mjs",
+    "commitlint": "commitlint"
   },
   "dependencies": {
     "@lucide/vue": "^1.85.0",
@@ -22,6 +27,11 @@
     "vue": "^3.5.0"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@types/node": "^26.6.11",
+    "husky": "^9.1.7",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.0",
     "vue-tsc": "^3.1.0"
   }

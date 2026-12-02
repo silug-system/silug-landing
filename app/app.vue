@@ -1,7 +1,20 @@
 <script setup lang="ts">
-const { locale, t } = useI18n()
-useHead({ htmlAttrs: { lang: () => locale.value === 'fr' ? 'fr-CA' : 'en-CA' } })
-useSeoMeta({ description: () => t('home.seoDescription'), ogSiteName: 'Silug System', ogType: 'website' })
+const { t } = useI18n()
+const config = useRuntimeConfig()
+if (import.meta.prerender) prerenderRoutes(['/robots.txt', '/sitemap.xml'])
+const localeHead = useLocaleHead({ seo: { canonicalQueries: [] } })
+useHead(() => ({
+  htmlAttrs: localeHead.value.htmlAttrs,
+  link: localeHead.value.link?.map(link => ({ ...link, href: link.href ? new URL(link.href).href : undefined })),
+  // Page metadata owns og:url; the locale helper owns language alternates.
+  meta: localeHead.value.meta?.filter(meta => meta.property !== 'og:url'),
+}))
+useHead(() => ({
+  meta: [
+    ...(config.public.googleSiteVerification ? [{ name: 'google-site-verification', content: String(config.public.googleSiteVerification) }] : []),
+    ...(config.public.bingSiteVerification ? [{ name: 'msvalidate.01', content: String(config.public.bingSiteVerification) }] : []),
+  ],
+}))
 </script>
 
 <template>

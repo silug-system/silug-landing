@@ -13,11 +13,34 @@ let observer: IntersectionObserver | undefined
 let preference: MediaQueryList | undefined
 let device: MediaQueryList | undefined
 let scrollTimer: ReturnType<typeof setTimeout> | undefined
+let activationTimer: ReturnType<typeof setTimeout> | undefined
+let idleHandle: number | undefined
+function cancelActivation() {
+  clearTimeout(activationTimer)
+  activationTimer = undefined
+  if (idleHandle !== undefined) window.cancelIdleCallback?.(idleHandle)
+  idleHandle = undefined
+  window.removeEventListener('load', queueActivation)
+}
+function queueActivation() {
+  if (activated.value || !running.value || activationTimer !== undefined || idleHandle !== undefined) return
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', queueActivation, { once: true })
+    return
+  }
+  const activate = () => {
+    idleHandle = undefined
+    activationTimer = undefined
+    if (running.value) activated.value = true
+  }
+  if ('requestIdleCallback' in window) idleHandle = window.requestIdleCallback(activate, { timeout: 1500 })
+  else activationTimer = setTimeout(activate, 200)
+}
 function updatePreference() {
   motionAllowed.value = preference?.matches ?? false
   desktop.value = device?.matches ?? false
 }
-watch(running, value => { if (value) activated.value = true })
+watch(running, value => { if (value) queueActivation(); else cancelActivation() })
 watch(motionAllowed, value => { if (!value) rendererReady.value = false })
 function updateVisibility() { visible.value = !document.hidden }
 function onScroll() {
@@ -40,6 +63,7 @@ onMounted(() => {
 })
 onUnmounted(() => {
   observer?.disconnect()
+  cancelActivation()
   clearTimeout(scrollTimer)
   preference?.removeEventListener('change', updatePreference)
   device?.removeEventListener('change', updatePreference)

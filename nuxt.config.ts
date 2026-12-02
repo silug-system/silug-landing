@@ -1,4 +1,5 @@
 import tailwindcss from '@tailwindcss/vite'
+import { env } from 'node:process'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-03',
@@ -6,6 +7,15 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   modules: ['@nuxtjs/i18n'],
   vite: { plugins: [tailwindcss()] },
+  runtimeConfig: {
+    public: {
+      i18n: { baseUrl: 'https://silugsystem.com' },
+      siteIndexable: env.VERCEL_ENV !== 'preview',
+      googleSiteVerification: '',
+      bingSiteVerification: '',
+    },
+  },
+  experimental: { prerenderErrorPages: true },
   i18n: {
     defaultLocale: 'fr',
     strategy: 'prefix_except_default',
@@ -23,8 +33,6 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
-    '/home-1': { redirect: '/' },
-    '/réservation': { redirect: '/reservation' },
-    '/vidéos': { redirect: '/videos' },
+    '/images/**': { headers: { 'cache-control': 'public, max-age=86400, stale-while-revalidate=604800' } },
   },
 })

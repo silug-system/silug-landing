@@ -1,5 +1,20 @@
 # Validation
 
+## SEO, comments, scrollbars and commit workflow
+
+Validated December 3, 2026:
+
+- Typecheck and production build passed.
+- Seven production SEO tests passed across all eight localized pages, sitemap/robots, preview indexing, runtime canonical origin overrides, redirects, real noindex 404 responses and responsive media.
+- Static export passed. Verified eight canonical pages with indexable localized metadata and JSON-LD, an eight-entry sitemap, robots.txt and a rendered noindex 404 page.
+- Browser review confirmed the full translated title, canonical `https://silugsystem.com/en/reservation`, and no observed production browser errors.
+- Optional additional comments appear in both languages, are included with line breaks in the request summary and remain when returning to edit. No external form was submitted.
+- Browser review confirmed the scrollbar becomes active on movement, loses its active class when idle and returns to fully transparent colors. Repeated one-pixel rounding changes no longer keep it visible.
+- Four Commitlint tests passed. A direct test of the installed Git commit-message hook rejected an unstructured message and accepted a Conventional Commit.
+- Responsive photo assets and French/English 1200 × 630 social preview images were generated from the retained source assets. The 480-pixel AVIF is approximately 12 KB versus the 488 KB source JPEG.
+
+No Lighthouse score, production indexing, ranking improvement or field Core Web Vitals result was measured. Domain connection and Search Console ownership remain deployment/account tasks; see SEO.md.
+
 Validated locally on December 3, 2026.
 
 - `pnpm typecheck`: passed.
