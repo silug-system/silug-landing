@@ -1,5 +1,13 @@
 # Validation
 
+## Scrollbar gutter correction
+
+- Typecheck, production build and all seven production SEO regression tests passed.
+- Replaced the reserved page scrollbar gutter with a transparent overlay thumb. The native document remains the scroll container.
+- Browser checks in light and dark modes confirmed that the page width and announcement's right edge equal the 1280-pixel viewport width, with no horizontal overflow.
+- Confirmed thumb dragging moves the page, the Home key returns to the top, and the thumb fades to zero opacity after inactivity.
+- No browser warnings or errors were observed during these checks. The overlay updates only during scrolling or resizing and restores native scrollbars for forced-color preferences or without JavaScript.
+
 ## SEO, comments, scrollbars and commit workflow
 
 Validated December 3, 2026:

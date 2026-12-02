@@ -22,4 +22,5 @@ useHead(() => ({
   <SiteHeader />
   <main id="main"><NuxtPage /></main>
   <SiteFooter />
+  <PageScrollbar />
 </template>

@@ -41,7 +41,7 @@ The top announcement bar presents the SILUG XP prelaunch offer and its end date,
 
 The offer panel has a restrained accent border, discount label and larger body text. Following the banner link adds a soft outline around this panel. Both languages present the discount, unit price, quantity, region and end date directly in Silug's voice.
 
-Scrollbars use a thin, transparent track. Their thumb appears during scrolling, with scroll keys or when the pointer approaches the edge, then fades after 900 ms of inactivity. One-pixel browser rounding adjustments do not restart that timer. Forced-color preferences retain the native accessible scrollbar colors.
+The page scrollbar overlays the content with a transparent background, so banners and section backgrounds extend to the right edge without a reserved gutter. Its thumb appears during scrolling, with scroll keys or when the pointer approaches the edge, then fades after 900 ms of inactivity. Dragging and keyboard controls remain available. Nested scroll areas keep thin native scrollbars. Without JavaScript or with forced-color preferences, the page retains its native scrollbar.
 
 | Page | French | English |
 | --- | --- | --- |

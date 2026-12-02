@@ -5,14 +5,22 @@
 :root { color-scheme: light; --bg:#e9edf0; --surface:#dfe5e9; --surface-strong:#d4dce2; --text:#1b2838; --muted:#536171; --line:#c8d1d9; --orange:#d54a20; --orange-soft:#f4e3da; --header:rgba(233,237,240,.94); }
 :root[data-theme=dark] { color-scheme:dark; --bg:#101820; --surface:#17222e; --surface-strong:#202e3d; --text:#f2f5f8; --muted:#a7b3c1; --line:#2c3948; --orange:#ff8355; --orange-soft:#34251f; --header:rgba(16,24,32,.95); }
 * { box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:175px; scrollbar-gutter:stable; scrollbar-color:transparent transparent; transition:scrollbar-color .22s ease; }
+html { background:var(--bg); scroll-behavior:smooth; scroll-padding-top:175px; scrollbar-color:transparent transparent; transition:scrollbar-color .22s ease; }
 * { scrollbar-width:thin; }
 html.scrollbar-active { scrollbar-color:color-mix(in srgb,var(--muted) 55%,transparent) transparent; }
 ::-webkit-scrollbar { width:6px; height:6px; }
 ::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-corner { background:transparent; }
 ::-webkit-scrollbar-thumb { background:transparent; border-radius:99px; transition:background-color .2s ease; }
 .scrollbar-active::-webkit-scrollbar-thumb,.scrollbar-active *::-webkit-scrollbar-thumb { background:color-mix(in srgb,var(--muted) 55%,transparent); }
 @media(forced-colors:active) { html,html.scrollbar-active { scrollbar-color:auto; } ::-webkit-scrollbar-thumb { background:CanvasText; } }
+html.overlay-scrollbar-ready { scrollbar-width:none; }
+html.overlay-scrollbar-ready::-webkit-scrollbar { display:none; }
+.page-scrollbar { position:fixed; inset:0 0 0 auto; width:12px; z-index:60; pointer-events:none; background:transparent; }
+.page-scrollbar-thumb { position:absolute; top:0; right:3px; width:5px; border-radius:99px; background:color-mix(in srgb,var(--muted) 65%,transparent); opacity:0; pointer-events:none; touch-action:none; user-select:none; transition:opacity .22s ease,background-color .22s ease; cursor:grab; }
+.scrollbar-active .page-scrollbar-thumb,.scrollbar-dragging .page-scrollbar-thumb,.page-scrollbar-thumb:focus-visible { opacity:1; pointer-events:auto; }
+.scrollbar-dragging,.scrollbar-dragging * { cursor:grabbing!important; user-select:none!important; }
+@media(forced-colors:active) { html.overlay-scrollbar-ready { scrollbar-width:auto; } html.overlay-scrollbar-ready::-webkit-scrollbar { display:initial; } .page-scrollbar { display:none; } }
 body { margin:0; background:var(--bg); color:var(--text); font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
 button,input,a { -webkit-tap-highlight-color:transparent; }
 button,a { touch-action:manipulation; }
