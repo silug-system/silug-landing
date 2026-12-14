@@ -7,11 +7,12 @@ import { fileURLToPath } from 'node:url'
 import { readFile } from 'node:fs/promises'
 import {
   canonicalRedirect, createSitemap, localizedPagePath, normalizeSiteUrl,
-  serializeStructuredData, SEO_PAGES, SITE_LOCALES,
+  serializeStructuredData, SEO_PAGES, SITE_LOCALES, SITE_LANGUAGES,
 } from '../shared/utils/seo.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const baseUrl = 'https://silugsystem.com'
+const pageCount = Object.keys(SEO_PAGES).length * SITE_LOCALES.length
 const servers = []
 let production, preview, alternate
 
@@ -74,6 +75,8 @@ test('canonical aliases normalize known URLs without touching unknown pages', ()
   assert.equal(canonicalRedirect('/en/vid%C3%A9os'), '/en/videos')
   assert.equal(canonicalRedirect('/fr/silug-xp/'), '/silug-xp')
   assert.equal(canonicalRedirect('/en/'), '/en')
+  assert.equal(canonicalRedirect('/es/privacy/'), '/es/privacy')
+  assert.equal(localizedPagePath('home', 'es'), '/es')
   assert.equal(canonicalRedirect('/unknown/'), undefined)
   assert.equal(canonicalRedirect('/%invalid'), undefined)
   assert.equal(normalizeSiteUrl('https://silugsystem.com/'), baseUrl)
@@ -81,7 +84,7 @@ test('canonical aliases normalize known URLs without touching unknown pages', ()
   assert.ok(!serializeStructuredData({ text: '</script><script>alert(1)</script>' }).includes('<'))
 })
 
-test('all eight pages expose complete, localized, query-free SEO in initial HTML', async () => {
+test('all localized pages expose complete, localized, query-free SEO in initial HTML', async () => {
   const titles = new Set(), descriptions = new Set()
   for (const page of Object.keys(SEO_PAGES)) for (const locale of SITE_LOCALES) {
     const path = localizedPagePath(page, locale)
@@ -91,7 +94,7 @@ test('all eight pages expose complete, localized, query-free SEO in initial HTML
     const canonical = tags(html, 'link').filter(tag => tag.rel === 'canonical')
     assert.equal(canonical.length, 1)
     assert.equal(canonical[0].href, `${baseUrl}${path}`)
-    assert.equal(tags(html, 'html')[0].lang, locale === 'fr' ? 'fr-CA' : 'en-CA')
+    assert.equal(tags(html, 'html')[0].lang, SITE_LANGUAGES[locale])
     assert.equal((html.match(/<h1(?:\s[^>]*)?>/g) || []).length, 1)
     const title = decode(html.match(/<title>([\s\S]*?)<\/title>/)?.[1] || '')
     const messages = JSON.parse(await readFile(new URL(`../i18n/locales/${locale}.json`, import.meta.url), 'utf8'))
@@ -109,10 +112,15 @@ test('all eight pages expose complete, localized, query-free SEO in initial HTML
     assert.equal(meta(html, 'twitter:description'), description)
     assert.ok(meta(html, 'robots').startsWith('index, follow'))
     const alternates = tags(html, 'link').filter(tag => tag.rel === 'alternate')
-    for (const [language, target] of [['fr-ca', localizedPagePath(page, 'fr')], ['en-ca', localizedPagePath(page, 'en')], ['x-default', localizedPagePath(page, 'fr')]]) {
+    for (const [language, target] of [...SITE_LOCALES.map(code => [SITE_LANGUAGES[code].toLowerCase(), localizedPagePath(page, code)]), ['x-default', localizedPagePath(page, 'fr')]]) {
       assert.equal(alternates.find(link => link.hreflang?.toLowerCase() === language)?.href, `${baseUrl}${target}`)
     }
     assert.ok(alternates.every(link => !link.href.includes('?') && !link.href.includes('#')))
+    const languageLinks = tags(html, 'a').filter(tag => tag.hreflang)
+    assert.equal(languageLinks.length, SITE_LOCALES.length - 1)
+    for (const targetLocale of SITE_LOCALES.filter(code => code !== locale)) {
+      assert.ok(languageLinks.some(link => link.hreflang === targetLocale && new URL(link.href, baseUrl).pathname === localizedPagePath(page, targetLocale)), 'Language switch must preserve the page')
+    }
     const entities = graph(html)
     assert.ok(entities.some(entity => entity['@type'] === 'Organization'))
     assert.ok(entities.some(entity => entity['@type'] === 'WebSite'))
@@ -130,8 +138,8 @@ test('all eight pages expose complete, localized, query-free SEO in initial HTML
       assert.ok(!html.includes('class="hero-copy" style="opacity:0'))
     }
   }
-  assert.equal(titles.size, 8)
-  assert.equal(descriptions.size, 8)
+  assert.equal(titles.size, pageCount)
+  assert.equal(descriptions.size, pageCount)
 })
 
 test('sitemap and robots advertise only canonical production URLs', async () => {
@@ -139,10 +147,10 @@ test('sitemap and robots advertise only canonical production URLs', async () => 
   assert.match(response.headers.get('content-type'), /application\/xml/)
   const xml = await response.text()
   const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, loc]) => loc)
-  assert.equal(locations.length, 8)
-  assert.equal(new Set(locations).size, 8)
+  assert.equal(locations.length, pageCount)
+  assert.equal(new Set(locations).size, pageCount)
   assert.ok(locations.every(url => url.startsWith(baseUrl)))
-  assert.equal((xml.match(/hreflang="x-default"/g) || []).length, 8)
+  assert.equal((xml.match(/hreflang="x-default"/g) || []).length, pageCount)
   assert.ok(xml.includes('<image:loc>'))
   for (const url of locations) assert.equal((await fetch(url.replace(baseUrl, production.origin))).status, 200)
   assert.match(await (await fetch(`${production.origin}/robots.txt`)).text(), /Sitemap: https:\/\/silugsystem\.com\/sitemap\.xml/)
@@ -154,6 +162,49 @@ test('preview mode cannot advertise indexable pages or a production sitemap', as
   assert.equal(meta(await response.text(), 'robots'), 'noindex, nofollow')
   assert.ok(!(await (await fetch(`${preview.origin}/sitemap.xml`)).text()).includes('<url>'))
   assert.ok(!(await (await fetch(`${preview.origin}/robots.txt`)).text()).includes('Sitemap:'))
+})
+
+test('privacy policies expose localized contact and deletion instructions without JavaScript', async () => {
+  for (const locale of SITE_LOCALES) {
+    const path = localizedPagePath('privacy', locale)
+    const response = await fetch(`${production.origin}${path}`)
+    assert.equal(response.status, 200)
+    const html = await response.text()
+    assert.match(response.headers.get('content-type'), /text\/html/)
+    assert.match(html, /id="delete-data"/)
+    assert.match(html, /href="#delete-data"/)
+    assert.match(html, /href="mailto:info@silugsystem\.com"/)
+    const deletionLink = tags(html, 'a').find(tag => tag.href?.startsWith('mailto:info@silugsystem.com?subject='))
+    assert.ok(deletionLink, 'Deletion requests must have a usable email link')
+    const messages = JSON.parse(await readFile(new URL(`../i18n/locales/${locale}.json`, import.meta.url), 'utf8'))
+    assert.equal(decodeURIComponent(deletionLink.href.split('?subject=')[1]), messages.privacy.sections['delete-data'].subject)
+    assert.ok(html.includes(messages.privacy.sections['delete-data'].timing))
+    for (const section of ['data', 'permissions', 'sharing', 'retention', 'rights', 'website', 'changes', 'contact']) {
+      assert.ok(html.includes(`id="${section}"`), `Missing ${section} section`)
+    }
+    for (const provider of ['MapTiler', 'Expo', 'Sentry', 'Amazon Web Services']) assert.ok(html.includes(provider))
+    assert.ok(!graph(html).find(entity => entity['@type'] === 'WebPage').primaryImageOfPage)
+    const home = await (await fetch(`${production.origin}${localizedPagePath('home', locale)}`)).text()
+    assert.ok(tags(home, 'a').some(tag => tag.href === path), 'Footer must link to the localized privacy policy')
+  }
+})
+
+test('translation packs have matching keys and preserve interpolation parameters', async () => {
+  function flatten(value, prefix = '') {
+    return Object.fromEntries(Object.entries(value).flatMap(([key, item]) => {
+      const path = prefix ? `${prefix}.${key}` : key
+      return typeof item === 'string' ? [[path, item]] : Object.entries(flatten(item, path))
+    }))
+  }
+  const packs = await Promise.all(SITE_LOCALES.map(async locale => flatten(JSON.parse(await readFile(new URL(`../i18n/locales/${locale}.json`, import.meta.url), 'utf8')))))
+  const base = packs[0]
+  for (const pack of packs) {
+    assert.deepEqual(Object.keys(pack).sort(), Object.keys(base).sort())
+    for (const key of Object.keys(base)) {
+      assert.ok(pack[key].trim(), `Empty translation: ${key}`)
+      assert.deepEqual((pack[key].match(/\{[^}]+\}/g) || []).sort(), (base[key].match(/\{[^}]+\}/g) || []).sort(), `Interpolation mismatch: ${key}`)
+    }
+  }
 })
 
 test('runtime canonical origin is shared by HTML, alternates, schema and sitemap', async () => {
@@ -174,6 +225,12 @@ test('legacy URLs permanently redirect and unknown pages stay real noindex 404s'
   assert.equal(missing.status, 404)
   assert.equal(missing.headers.get('x-robots-tag'), 'noindex, nofollow')
   assert.equal(meta(await missing.text(), 'robots'), 'noindex, nofollow')
+  const spanishMissing = await fetch(`${production.origin}/es/not-a-real-page`, { headers: { Accept: 'text/html' } })
+  assert.equal(spanishMissing.status, 404)
+  const spanishHtml = await spanishMissing.text()
+  assert.equal(tags(spanishHtml, 'html')[0].lang, 'es')
+  assert.match(spanishHtml, /Página no encontrada/)
+  assert.match(spanishHtml, /Volver al inicio/)
 })
 
 test('sharing images and responsive media are valid and smaller than the JPEG', async () => {
@@ -185,5 +242,5 @@ test('sharing images and responsive media are valid and smaller than the JPEG', 
   const original = await readFile(new URL('../public/images/silug-trailer.jpg', import.meta.url))
   const avif = await readFile(new URL('../public/images/silug-trailer-480.avif', import.meta.url))
   assert.ok(avif.length < original.length / 10)
-  assert.equal((createSitemap(baseUrl).match(/<url>/g) || []).length, 8)
+  assert.equal((createSitemap(baseUrl).match(/<url>/g) || []).length, pageCount)
 })

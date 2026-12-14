@@ -3,12 +3,13 @@ export const SEO_PAGES = {
   product: { path: '/silug-xp', label: 'nav.product' },
   reservation: { path: '/reservation', label: 'nav.reservation' },
   videos: { path: '/videos', label: 'nav.videos' },
+  privacy: { path: '/privacy', label: 'nav.privacy' },
 } as const
 
 export type SeoPage = keyof typeof SEO_PAGES
-export type SiteLocale = 'fr' | 'en'
-export const SITE_LOCALES = ['fr', 'en'] as const
-export const SITE_LANGUAGES = { fr: 'fr-CA', en: 'en-CA' } as const
+export const SITE_LOCALES = ['fr', 'en', 'es'] as const
+export type SiteLocale = typeof SITE_LOCALES[number]
+export const SITE_LANGUAGES = { fr: 'fr-CA', en: 'en-CA', es: 'es' } as const
 
 export function normalizeSiteUrl(value: string) {
   const url = new URL(value)
@@ -18,7 +19,7 @@ export function normalizeSiteUrl(value: string) {
 
 export function localizedPagePath(page: SeoPage, locale: SiteLocale) {
   const path = SEO_PAGES[page].path
-  return locale === 'fr' ? path : `/en${path === '/' ? '' : path}`
+  return locale === 'fr' ? path : `/${locale}${path === '/' ? '' : path}`
 }
 
 export function absoluteSiteUrl(baseUrl: string, path = '/') {
@@ -42,6 +43,7 @@ export function canonicalRedirect(pathname: string): string | undefined {
     '/en/home-1': '/en', '/en/réservation': '/en/reservation', '/en/vidéos': '/en/videos',
     '/fr': '/', '/fr/home-1': '/', '/fr/réservation': '/reservation', '/fr/vidéos': '/videos',
     '/fr/reservation': '/reservation', '/fr/silug-xp': '/silug-xp', '/fr/videos': '/videos',
+    '/fr/privacy': '/privacy',
   }
   const target = aliases[path] ?? Object.keys(SEO_PAGES).flatMap(page =>
     SITE_LOCALES.map(locale => localizedPagePath(page as SeoPage, locale))).find(candidate => candidate === path)
@@ -52,11 +54,12 @@ export function createSitemap(baseUrl: string, indexable = true) {
   const root = normalizeSiteUrl(baseUrl)
   const entries = indexable ? (Object.keys(SEO_PAGES) as SeoPage[]).flatMap(page => {
     const french = absoluteSiteUrl(root, localizedPagePath(page, 'fr'))
-    const english = absoluteSiteUrl(root, localizedPagePath(page, 'en'))
     const alternatives = [
-      ['fr-CA', french], ['fr', french], ['en-CA', english], ['en', english], ['x-default', french],
+      ...SITE_LOCALES.flatMap(locale => [...new Set([SITE_LANGUAGES[locale], locale])]
+        .map(language => [language, absoluteSiteUrl(root, localizedPagePath(page, locale))])),
+      ['x-default', french],
     ].map(([language, href]) => `<xhtml:link rel="alternate" hreflang="${language}" href="${escapeXml(href!)}"/>`).join('')
-    const image = page !== 'reservation' ? `<image:image><image:loc>${escapeXml(`${root}/images/silug-trailer-1200.webp`)}</image:loc></image:image>` : ''
+    const image = page !== 'reservation' && page !== 'privacy' ? `<image:image><image:loc>${escapeXml(`${root}/images/silug-trailer-1200.webp`)}</image:loc></image:image>` : ''
     return SITE_LOCALES.map(locale => `<url><loc>${escapeXml(absoluteSiteUrl(root, localizedPagePath(page, locale)))}</loc>${alternatives}${image}</url>`)
   }).join('') : ''
   return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${entries}</urlset>`

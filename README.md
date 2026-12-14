@@ -27,7 +27,7 @@ See [SEO.md](SEO.md) for canonical domain settings, indexing, crawl files and de
 
 ## Pages and language
 
-French is the default, independent of browser language. English routes use `/en`. The language switch preserves the current page. Translation dictionaries are in `i18n/locales`. Light/dark preferences are saved locally and restored before the page renders.
+French is the default, independent of browser language. English routes use `/en` and Spanish routes use `/es`. The language links preserve the current page and section. Complete translation dictionaries are in `i18n/locales`. Light/dark preferences are saved locally and restored before the page renders.
 
 ## Visual motion
 
@@ -43,14 +43,23 @@ The offer panel has a restrained accent border, discount label and larger body t
 
 The page scrollbar overlays the content with a transparent background, so banners and section backgrounds extend to the right edge without a reserved gutter. Its thumb appears during scrolling, with scroll keys or when the pointer approaches the edge, then fades after 900 ms of inactivity. Dragging and keyboard controls remain available. Nested scroll areas keep thin native scrollbars. Without JavaScript or with forced-color preferences, the page retains its native scrollbar.
 
-| Page | French | English |
-| --- | --- | --- |
-| Home | `/` | `/en` |
-| SILUG XP | `/silug-xp` | `/en/silug-xp` |
-| Reservation | `/reservation` | `/en/reservation` |
-| Videos | `/videos` | `/en/videos` |
+| Page | French | English | Spanish |
+| --- | --- | --- | --- |
+| Home | `/` | `/en` | `/es` |
+| SILUG XP | `/silug-xp` | `/en/silug-xp` | `/es/silug-xp` |
+| Reservation | `/reservation` | `/en/reservation` | `/es/reservation` |
+| Videos | `/videos` | `/en/videos` | `/es/videos` |
+| Privacy policy | `/privacy` | `/en/privacy` | `/es/privacy` |
 
 The original `/home-1`, `/réservation`, and `/vidéos` paths redirect to their new equivalents when served by Nuxt. A static host should configure those redirects separately.
+
+## Privacy policy and Google Play
+
+The privacy page covers the current mobile app, SILUG XP modules and this website in French, English and Spanish. It is linked in the footer and rendered in the initial HTML, including the contact details and a prominent email deletion request at `#delete-data`. Privacy requests go to `info@silugsystem.com`; verified deletion requests are completed within 14 days, as confirmed by the owner.
+
+After deploying this build to the public domain, use `https://silugsystem.com/privacy` (French) or `https://silugsystem.com/en/privacy` (English), or `https://silugsystem.com/es/privacy` (Spanish) in the Google Play privacy policy field. The corresponding `#delete-data` URL provides the external deletion instructions. Verify the public URL before submitting it; local changes do not publish the page.
+
+See [PRIVACY.md](PRIVACY.md) for the source audit, operational commitments and remaining Play Console/app integration steps.
 
 ## Reservation handling
 

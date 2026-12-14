@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { locale } = useI18n()
+const { t } = useI18n()
 const thumb = ref<HTMLElement | null>(null)
 const viewport = ref(0)
 const pageHeight = ref(0)
@@ -66,7 +66,7 @@ onBeforeUnmount(() => {
   <div v-if="scrollRange > 0" class="page-scrollbar">
     <div
       ref="thumb" class="page-scrollbar-thumb" role="scrollbar" tabindex="0"
-      aria-controls="main" aria-orientation="vertical" :aria-label="locale === 'fr' ? 'Défilement de la page' : 'Page scroll'"
+      aria-controls="main" aria-orientation="vertical" :aria-label="t('nav.scroll')"
       :aria-valuemin="0" :aria-valuemax="100" :aria-valuenow="Math.round(progress * 100)"
       :style="{ height: `${thumbHeight}px`, transform: `translateY(${progress * thumbRange}px)` }"
       @pointerdown.prevent="startDrag" @pointermove="moveDrag" @pointerup="endDrag" @pointercancel="endDrag" @lostpointercapture="endDrag"

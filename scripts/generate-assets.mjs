@@ -15,8 +15,12 @@ for (const width of widths) {
   ])
 }
 const logo = await fs.readFile(new URL('silug-logo.png', images))
-for (const locale of ['fr', 'en']) {
-  const text = locale === 'fr' ? ['Votre remorque.', 'Votre tranquillité.'] : ['Your trailer.', 'Your peace of mind.']
+const shareCopy = {
+  fr: ['Votre remorque.', 'Votre tranquillité.', 'Protection active'],
+  en: ['Your trailer.', 'Your peace of mind.', 'Active protection'],
+  es: ['Tu remolque.', 'Tu tranquilidad.', 'Protección activa'],
+}
+for (const [locale, text] of Object.entries(shareCopy)) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
     <rect width="1200" height="630" fill="#e9edf0"/>
     <image x="55" y="45" width="230" height="90" href="data:image/png;base64,${logo.toString('base64')}"/>
@@ -24,7 +28,7 @@ for (const locale of ['fr', 'en']) {
       <text x="60" y="218" fill="#b93d17" font-size="19" font-weight="700" letter-spacing="3">SILUG XP</text>
       <text x="55" y="308" fill="#1b2838" font-size="53" font-weight="700">${text[0]}</text>
       <text x="55" y="380" fill="#ce481f" font-size="53" font-weight="700">${text[1]}</text>
-      <text x="60" y="465" fill="#536171" font-size="24">GPS + LTE · ${locale === 'fr' ? 'Protection active' : 'Active protection'}</text>
+      <text x="60" y="465" fill="#536171" font-size="24">GPS + LTE · ${text[2]}</text>
       <text x="60" y="570" fill="#1b2838" font-size="20">silugsystem.com</text>
     </g>
     <rect x="655" width="545" height="630" fill="#1b2838"/>

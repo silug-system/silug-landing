@@ -1,5 +1,23 @@
 # Validation
 
+## Spanish language support — December 15, 2026
+
+- Added the complete Spanish dictionary, including privacy/deletion content and the confirmed 14-day commitment. French remains the default; Spanish routes use `/es`.
+- `pnpm typecheck`, `pnpm build`, all nine production SEO/i18n tests and all four commit-message tests passed.
+- Production checks cover all fifteen localized pages, matching translation keys/interpolation, language links preserving the page, reciprocal Spanish alternates, sitemap entries, sharing images and the Spanish 404 page.
+- Regenerated assets and reviewed the Spanish sharing image. Existing French/English images and responsive photos remained unchanged.
+- Browser review confirmed Spanish privacy content, the deletion email action and switching Spanish → English → Spanish while preserving `#delete-data`. No browser warnings or errors were captured.
+- Refreshed the workspace code graph with `./ops/graphify.ps1 index`.
+
+## Privacy policy — December 15, 2026
+
+- `pnpm typecheck` and `pnpm build`: passed. The build reports the existing upstream CSS sourcemap deprecation warning.
+- All eight production SEO tests passed, covering ten localized pages, canonical/alternate URLs, sitemap/robots, previews, redirects, 404s and media. The new privacy test verifies full server-rendered sections, usable localized deletion email subjects, the 14-day commitment and footer links in both languages.
+- All four commit-message tests passed.
+- Desktop browser review confirmed the English layout, prominent deletion panel, anchor navigation and French language switch preserving `#delete-data`. No browser errors or warnings were captured during the review.
+- Workspace Graphify index refreshed with `./ops/graphify.ps1 index` (local code-only extraction; no semantic extraction or live database access).
+- Deployment, live-domain verification, the mobile app policy link and Play Console Data safety submission remain separate steps; see [PRIVACY.md](PRIVACY.md).
+
 ## Scrollbar gutter correction
 
 - Typecheck, production build and all seven production SEO regression tests passed.

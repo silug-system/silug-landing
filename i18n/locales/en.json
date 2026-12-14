@@ -1,4 +1,98 @@
 {
+  "privacy": {
+    "title": "Privacy policy",
+    "description": "How Silug System handles your information when you use the Silug System mobile app, SILUG XP security modules and this website.",
+    "updated": "Last updated:",
+    "date": "December 15, 2026",
+    "deleteLink": "Request data deletion",
+    "contents": "On this page",
+    "question": "A question about your privacy?",
+    "summaryTitle": "Your equipment. Your information.",
+    "summary": "Silug uses information to connect your security modules, display equipment status and deliver alerts. The current app does not require a sign-in account. We do not sell your personal information or use it for targeted advertising.",
+    "sections": {
+      "data": {
+        "title": "Information we handle",
+        "intro": "The information depends on the features you use. Silug System is responsible for the information processed to provide the Silug service.",
+        "pairingLabel": "Module pairing and identifiers",
+        "pairing": "Module identifiers, names you assign to your equipment, Bluetooth identifiers and your app installation’s push notification token are used to pair modules, maintain their association with your phone and route alerts. Module identifiers, assigned names and the push token are sent to our backend when registering your device or modules.",
+        "equipmentLabel": "Equipment location and status",
+        "equipment": "Your security modules report precise GPS coordinates, alarm and sensor states, operating mode, battery and connection information. This information passes through the Silug service to show your equipment on the map, update its status and support remote control. These coordinates describe the security module’s location; the app does not use your phone’s GPS to track your movements.",
+        "notificationsLabel": "Alerts and preferences",
+        "notifications": "Push notification tokens and alert content are processed to deliver security notifications. The app keeps a local history of up to 100 alerts, paired module information and your language, appearance and permission preferences.",
+        "diagnosticsLabel": "Connection and diagnostic information",
+        "diagnostics": "Our services and infrastructure providers may process IP addresses, connection times, request details and error logs to operate, secure and troubleshoot the service. Backend error reports can include the failed request’s contents, such as module identifiers, names and notification tokens.",
+        "supportLabel": "Information you send us",
+        "support": "If you contact Silug, we receive the contact details and messages you choose to provide. We use them to answer questions, assist with your equipment and handle privacy requests."
+      },
+      "permissions": {
+        "title": "App permissions",
+        "intro": "The app requests permissions for the features below:",
+        "bluetoothLabel": "Bluetooth / nearby devices.",
+        "bluetooth": "To discover, connect to and control nearby Silug modules, including proximity checks while the app is running.",
+        "locationLabel": "Location permission on older Android versions.",
+        "location": "Android 11 and earlier require location permission for Bluetooth discovery. Silug uses this permission for module discovery, rather than collecting your phone’s GPS location.",
+        "cameraLabel": "Camera.",
+        "camera": "To scan the QR code on a module when you add it. The app processes the code for pairing; it does not upload camera images or record video.",
+        "notificationsLabel": "Notifications.",
+        "notifications": "To display security alerts, including when you are not looking at the app. Push delivery uses your device’s notification services.",
+        "controls": "You can deny or revoke permissions in your phone’s settings. The related features may stop working; disabling notifications can prevent you from receiving security alerts."
+      },
+      "sharing": {
+        "title": "Service providers and sharing",
+        "intro": "We use service providers to run the features described in this policy. They process information needed for their role:",
+        "hostingLabel": "Cloud infrastructure, including Amazon Web Services (AWS).",
+        "hosting": "Hosts backend services, module messaging and stored device-to-module associations, and processes the information needed to operate them.",
+        "pushLabel": "Expo and platform notification services.",
+        "push": "Expo and Google’s Firebase Cloud Messaging on Android, or Apple’s push notification service on iOS, process notification tokens and alert payloads to deliver your alerts.",
+        "mapsLabel": "MapTiler.",
+        "maps": "Supplies the map background. Loading a map sends network information, including your IP address and requests for the map areas being displayed, to the map provider.",
+        "diagnosticsLabel": "Sentry, when configured for backend diagnostics.",
+        "diagnostics": "Receives backend error reports and request context to help diagnose service failures.",
+        "legal": "We may also disclose information where required by law or necessary to protect the service and people’s rights or safety. We do not share personal information with advertisers.",
+        "international": "Service providers may process information outside Québec or Canada. The privacy laws of those locations may differ from those where you live. Contact us for questions about the providers handling your information."
+      },
+      "retention": {
+        "title": "Storage, retention and security",
+        "local": "App preferences, paired module details, the notification token and alert history are stored on your phone. You can clear alert history in the app and remove local app data through Android settings. Copies included in your device backups are controlled by your device and backup settings.",
+        "server": "Device tokens and module associations are kept to provide the service until they are removed or you make a verified deletion request. Removing a module in the app removes that phone’s registration for the module; it does not erase all service logs or data associated with other phones. Support correspondence and operational logs are kept only as long as needed for support, security or legal obligations.",
+        "security": "Production app connections to the Silug backend use HTTPS. Access controls and infrastructure safeguards help protect service data. No storage or transmission method can guarantee absolute security."
+      },
+      "delete-data": {
+        "label": "YOUR DATA, YOUR CHOICE",
+        "title": "Request data deletion",
+        "intro": "You can request deletion of information held by Silug System without installing or opening the app. The current app has no sign-in account to close.",
+        "request": "Email info{'@'}silugsystem.com with the subject “Silug System – Data deletion request”.",
+        "identify": "Tell us which module or installation the request concerns and whether you want all associated information or specific data deleted. You can start with the module identifier and a way for us to reply. Do not send passwords or private pairing codes.",
+        "verify": "We will verify that you are entitled to request deletion and ask only for the information needed to locate the records and protect other users’ equipment.",
+        "action": "Email a deletion request",
+        "subject": "Silug System – Data deletion request",
+        "timing": "We complete verified deletion requests within 14 days of verification and confirm the outcome by email.",
+        "scope": "The request can cover the device notification token, device-to-module associations and names, and support information linked to you. We also address associated personal information in service records and ask relevant service providers to delete it where applicable. Deleting registrations stops the related remote access and alerts for that installation.",
+        "local": "Server deletion does not clear data on your phone. Clear the app’s local storage separately if you also want to remove saved preferences, module details and alert history. Uninstalling alone does not request deletion of records held by Silug.",
+        "retained": "Limited records may need to be retained for legal obligations, security or dispute handling. If an exception applies, we explain the data retained, the reason and the applicable retention period in our reply. Backup copies may remain until their normal rotation; we will explain any relevant delay."
+      },
+      "rights": {
+        "title": "Your choices and rights",
+        "text": "Contact info{'@'}silugsystem.com to ask for access to, correction of or deletion of your personal information, or to raise a privacy concern. Depending on applicable law, you may also have rights to withdraw consent, object to processing or complain to your local privacy authority. We may need to verify your identity before acting on a request.",
+        "children": "Silug is an equipment security service intended for adult equipment owners and operators. It is not directed at children. If you believe a child has provided personal information, contact us so we can review and address it."
+      },
+      "website": {
+        "title": "Website, storage and external services",
+        "storage": "This website saves your appearance preference in your browser’s local storage. It does not install advertising or analytics trackers. Hosting services may process connection information needed to deliver and protect the site.",
+        "form": "The reservation preparation form keeps what you type in page memory while you prepare a summary. It does not submit that information to Silug. Copying the summary places it on your clipboard; following the official reservation link opens a separate form where you choose what to submit.",
+        "video": "The video page loads YouTube’s player only when you press play, using its privacy-enhanced embed domain. Playback connects to Google services, which may process network and playback information under",
+        "google": "Google’s privacy policy"
+      },
+      "changes": {
+        "title": "Changes to this policy",
+        "text": "We update this page when our data practices change and revise the date above. Where required, we provide additional notice or request consent before introducing a new use of personal information."
+      },
+      "contact": {
+        "title": "Contact Silug System",
+        "text": "For privacy questions, requests or complaints, contact the Silug System team responsible for privacy:"
+      }
+    }
+  },
   "announcement": {
     "label": "SILUG XP prelaunch offer",
     "title": "Prelaunch offer: 30% off",
@@ -10,12 +104,14 @@
     "product": "SILUG XP",
     "reservation": "Reservation",
     "videos": "Videos",
+    "privacy": "Privacy policy",
     "reserve": "Reserve my SILUG XP",
     "menu": "Open menu",
     "close": "Close menu",
     "light": "Switch to light mode",
     "dark": "Switch to dark mode",
-    "language": "Lire en français",
+    "language": "Language",
+    "scroll": "Page scroll",
     "skip": "Skip to content"
   },
   "common": {
@@ -150,6 +246,8 @@
     "commentsPlaceholder": "Tell us more about your trailer or your needs."
   },
   "seo": {
+    "privacyTitle": "Privacy Policy – Silug System App & SILUG XP",
+    "privacyDescription": "Learn how Silug System handles app and equipment data, permissions, GPS information and alerts, and how to request access or deletion of your information.",
     "homeTitle": "Trailer Alarm & Anti-Theft Protection – SILUG XP",
     "homeDescription": "Protect your trailer with SILUG XP: motion detection, active theft deterrence, GPS + LTE tracking and remote control through the SILUG mobile app.",
     "productTitle": "SILUG XP Trailer Alarm, GPS LTE & Mobile App – Silug System",

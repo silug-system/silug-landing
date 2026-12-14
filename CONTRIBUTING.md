@@ -36,6 +36,6 @@ pnpm test:seo
 pnpm test:commits
 ```
 
-`test:seo` starts temporary instances of the production build to inspect all eight localized pages, crawl endpoints, redirects, preview behavior and metadata. It needs a completed `pnpm build` first. `test:commits` verifies both accepted and rejected commit-message formats.
+`test:seo` starts temporary instances of the production build to inspect all fifteen localized pages, crawl endpoints, redirects, preview behavior and metadata. It needs a completed `pnpm build` first. `test:commits` verifies both accepted and rejected commit-message formats.
 
 Regenerate responsive and sharing images after changing the source trailer photo with `pnpm assets:generate`.

@@ -1,4 +1,98 @@
 {
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "description": "Comment Silug System traite vos renseignements lorsque vous utilisez l’application mobile Silug System, les modules de sécurité SILUG XP et ce site Web.",
+    "updated": "Dernière mise à jour :",
+    "date": "15 décembre 2026",
+    "deleteLink": "Demander la suppression de mes données",
+    "contents": "Sur cette page",
+    "question": "Une question sur votre vie privée?",
+    "summaryTitle": "Votre équipement. Vos renseignements.",
+    "summary": "Silug utilise des renseignements pour connecter vos modules de sécurité, afficher l’état de votre équipement et transmettre des alertes. L’application actuelle ne nécessite pas de compte de connexion. Nous ne vendons pas vos renseignements personnels et ne les utilisons pas à des fins de publicité ciblée.",
+    "sections": {
+      "data": {
+        "title": "Renseignements traités",
+        "intro": "Les renseignements dépendent des fonctions que vous utilisez. Silug System est responsable des renseignements traités pour fournir le service Silug.",
+        "pairingLabel": "Jumelage et identifiants des modules",
+        "pairing": "Les identifiants des modules, les noms que vous attribuez à votre équipement, les identifiants Bluetooth et le jeton de notification de votre installation servent à jumeler les modules, à maintenir leur association avec votre téléphone et à acheminer les alertes. Les identifiants des modules, leurs noms et le jeton sont transmis à nos serveurs lors de l’enregistrement de votre appareil ou de vos modules.",
+        "equipmentLabel": "Position et état de l’équipement",
+        "equipment": "Vos modules de sécurité transmettent leurs coordonnées GPS précises, l’état des alarmes et des capteurs, le mode de fonctionnement ainsi que des renseignements sur la batterie et la connexion. Ces données transitent par le service Silug pour afficher votre équipement sur la carte, actualiser son état et permettre sa commande à distance. Les coordonnées indiquent la position du module; l’application n’utilise pas le GPS de votre téléphone pour suivre vos déplacements.",
+        "notificationsLabel": "Alertes et préférences",
+        "notifications": "Les jetons de notification et le contenu des alertes sont traités pour transmettre des notifications de sécurité. L’application conserve sur votre téléphone un historique pouvant contenir 100 alertes, les renseignements des modules jumelés et vos préférences de langue, d’apparence et d’autorisations.",
+        "diagnosticsLabel": "Connexion et diagnostic",
+        "diagnostics": "Nos services et fournisseurs d’infrastructure peuvent traiter des adresses IP, des heures de connexion, des détails de requêtes et des journaux d’erreurs pour exploiter, sécuriser et dépanner le service. Les rapports d’erreurs du serveur peuvent inclure le contenu de la requête en échec, comme les identifiants et noms des modules et les jetons de notification.",
+        "supportLabel": "Renseignements que vous nous envoyez",
+        "support": "Si vous contactez Silug, nous recevons les coordonnées et les messages que vous choisissez de fournir. Ils servent à répondre à vos questions, à vous aider avec votre équipement et à traiter vos demandes concernant la vie privée."
+      },
+      "permissions": {
+        "title": "Autorisations de l’application",
+        "intro": "L’application demande des autorisations pour les fonctions suivantes :",
+        "bluetoothLabel": "Bluetooth / appareils à proximité.",
+        "bluetooth": "Pour détecter, connecter et commander les modules Silug à proximité, y compris les vérifications de proximité pendant que l’application fonctionne.",
+        "locationLabel": "Localisation sur les anciennes versions d’Android.",
+        "location": "Android 11 et les versions antérieures exigent une autorisation de localisation pour la détection Bluetooth. Silug utilise cette autorisation pour détecter les modules, plutôt que pour recueillir la position GPS de votre téléphone.",
+        "cameraLabel": "Caméra.",
+        "camera": "Pour lire le code QR d’un module lors de son ajout. L’application traite le code pour le jumelage; elle ne téléverse pas d’images de la caméra et n’enregistre pas de vidéo.",
+        "notificationsLabel": "Notifications.",
+        "notifications": "Pour afficher les alertes de sécurité, même lorsque vous ne consultez pas l’application. Leur acheminement utilise les services de notification de votre appareil.",
+        "controls": "Vous pouvez refuser ou retirer les autorisations dans les réglages de votre téléphone. Les fonctions correspondantes peuvent cesser de fonctionner; désactiver les notifications peut vous empêcher de recevoir des alertes de sécurité."
+      },
+      "sharing": {
+        "title": "Fournisseurs et communication",
+        "intro": "Nous faisons appel à des fournisseurs pour les fonctions décrites dans cette politique. Ils traitent les renseignements nécessaires à leur rôle :",
+        "hostingLabel": "Infrastructure infonuagique, dont Amazon Web Services (AWS).",
+        "hosting": "Héberge les services du serveur, la messagerie des modules et les associations enregistrées entre appareils et modules, et traite les renseignements nécessaires à leur fonctionnement.",
+        "pushLabel": "Expo et services de notification des plateformes.",
+        "push": "Expo et Firebase Cloud Messaging de Google sur Android, ou le service de notification d’Apple sur iOS, traitent les jetons et le contenu des notifications pour acheminer vos alertes.",
+        "mapsLabel": "MapTiler.",
+        "maps": "Fournit le fond de carte. Le chargement d’une carte transmet au fournisseur des renseignements réseau, dont votre adresse IP et des requêtes pour les zones affichées.",
+        "diagnosticsLabel": "Sentry, lorsque configuré pour le diagnostic du serveur.",
+        "diagnostics": "Reçoit des rapports d’erreurs du serveur et le contexte des requêtes pour aider à diagnostiquer les défaillances du service.",
+        "legal": "Nous pouvons aussi communiquer des renseignements lorsque la loi l’exige ou pour protéger le service, les droits ou la sécurité des personnes. Nous ne communiquons pas de renseignements personnels à des annonceurs.",
+        "international": "Des fournisseurs peuvent traiter des renseignements à l’extérieur du Québec ou du Canada. Les lois de ces endroits peuvent différer de celles de votre lieu de résidence. Contactez-nous pour toute question sur les fournisseurs qui traitent vos renseignements."
+      },
+      "retention": {
+        "title": "Conservation et sécurité",
+        "local": "Les préférences, les détails des modules jumelés, le jeton de notification et l’historique des alertes sont conservés sur votre téléphone. Vous pouvez effacer l’historique dans l’application et supprimer les données locales dans les réglages Android. Les copies incluses dans les sauvegardes de votre appareil dépendent de vos réglages de sauvegarde.",
+        "server": "Les jetons et les associations de modules sont conservés pour fournir le service jusqu’à leur retrait ou à une demande de suppression vérifiée. Retirer un module dans l’application supprime son association avec ce téléphone; cela n’efface pas tous les journaux du service ni les données associées à d’autres téléphones. La correspondance de soutien et les journaux opérationnels sont conservés seulement aussi longtemps que nécessaire pour le soutien, la sécurité ou les obligations légales.",
+        "security": "Les connexions de production entre l’application et les serveurs Silug utilisent HTTPS. Des contrôles d’accès et des mesures de protection de l’infrastructure contribuent à protéger les données. Aucune méthode de stockage ou de transmission ne garantit une sécurité absolue."
+      },
+      "delete-data": {
+        "label": "VOS DONNÉES, VOTRE CHOIX",
+        "title": "Demander la suppression",
+        "intro": "Vous pouvez demander la suppression de renseignements détenus par Silug System sans installer ni ouvrir l’application. L’application actuelle n’a pas de compte de connexion à fermer.",
+        "request": "Écrivez à info{'@'}silugsystem.com avec l’objet « Silug System – Demande de suppression des données ».",
+        "identify": "Précisez le module ou l’installation concerné et si vous souhaitez supprimer tous les renseignements associés ou certaines données. Vous pouvez commencer par l’identifiant du module et un moyen de vous répondre. N’envoyez pas de mot de passe ni de code de jumelage privé.",
+        "verify": "Nous vérifierons que vous êtes autorisé à demander la suppression et demanderons uniquement les renseignements nécessaires pour retrouver les dossiers et protéger l’équipement des autres utilisateurs.",
+        "action": "Envoyer une demande",
+        "subject": "Silug System – Demande de suppression des données",
+        "timing": "Nous effectuons les suppressions dans les 14 jours suivant la vérification de la demande et confirmons le résultat par courriel.",
+        "scope": "La demande peut viser le jeton de notification, les associations entre votre appareil et les modules, leurs noms et les renseignements de soutien liés à vous. Nous traitons aussi les renseignements personnels associés dans les dossiers du service et demandons aux fournisseurs concernés de les supprimer, selon le cas. La suppression des associations met fin aux accès à distance et aux alertes correspondantes pour cette installation.",
+        "local": "La suppression sur nos serveurs n’efface pas les données de votre téléphone. Effacez séparément les données locales de l’application pour retirer aussi les préférences, les détails des modules et l’historique des alertes. La désinstallation seule ne constitue pas une demande de suppression des dossiers détenus par Silug.",
+        "retained": "Certains dossiers limités peuvent devoir être conservés pour des obligations légales, la sécurité ou le traitement de litiges. Si une exception s’applique, notre réponse précise les données conservées, le motif et la durée applicable. Des copies de sauvegarde peuvent subsister jusqu’à leur rotation normale; nous expliquerons tout délai pertinent."
+      },
+      "rights": {
+        "title": "Vos choix et vos droits",
+        "text": "Écrivez à info{'@'}silugsystem.com pour demander l’accès, la rectification ou la suppression de vos renseignements personnels, ou signaler une préoccupation. Selon les lois applicables, vous pouvez aussi avoir le droit de retirer votre consentement, de vous opposer au traitement ou de porter plainte auprès de l’autorité compétente. Nous pouvons devoir vérifier votre identité avant de traiter une demande.",
+        "children": "Silug est un service de sécurité destiné aux propriétaires et exploitants adultes d’équipement. Il ne s’adresse pas aux enfants. Si vous croyez qu’un enfant nous a fourni des renseignements personnels, contactez-nous pour que nous puissions examiner la situation et y remédier."
+      },
+      "website": {
+        "title": "Site Web et services externes",
+        "storage": "Ce site conserve votre préférence d’apparence dans le stockage local de votre navigateur. Il n’installe pas de traceurs publicitaires ou d’analytique. Les services d’hébergement peuvent traiter les renseignements de connexion nécessaires pour fournir et protéger le site.",
+        "form": "Le formulaire de préparation de réservation garde les renseignements saisis en mémoire pendant la préparation du résumé. Il ne les transmet pas à Silug. Copier le résumé le place dans votre presse-papiers; le lien de réservation officielle ouvre un formulaire distinct où vous choisissez les renseignements à envoyer.",
+        "video": "La page vidéo charge le lecteur YouTube uniquement lorsque vous lancez la lecture, via son domaine d’intégration à confidentialité renforcée. La lecture établit des connexions aux services Google, qui peuvent traiter des renseignements réseau et de lecture selon",
+        "google": "la politique de confidentialité de Google"
+      },
+      "changes": {
+        "title": "Modifications de la politique",
+        "text": "Nous actualisons cette page lorsque nos pratiques changent et modifions la date ci-dessus. Lorsque nécessaire, nous fournissons un avis supplémentaire ou demandons votre consentement avant une nouvelle utilisation de renseignements personnels."
+      },
+      "contact": {
+        "title": "Contacter Silug System",
+        "text": "Pour vos questions, demandes ou plaintes concernant la vie privée, contactez l’équipe de Silug System responsable de la protection des renseignements personnels :"
+      }
+    }
+  },
   "announcement": {
     "label": "Offre de prélancement SILUG XP",
     "title": "Offre de prélancement : 30 % de réduction",
@@ -10,12 +104,14 @@
     "product": "SILUG XP",
     "reservation": "Réservation",
     "videos": "Vidéos",
+    "privacy": "Confidentialité",
     "reserve": "Réserver mon SILUG XP",
     "menu": "Ouvrir le menu",
     "close": "Fermer le menu",
     "light": "Passer au mode clair",
     "dark": "Passer au mode sombre",
-    "language": "Read in English",
+    "language": "Langue",
+    "scroll": "Défilement de la page",
     "skip": "Aller au contenu"
   },
   "common": {
@@ -150,6 +246,8 @@
     "commentsPlaceholder": "Une précision sur votre remorque ou vos besoins ?"
   },
   "seo": {
+    "privacyTitle": "Politique de confidentialité – Silug System et SILUG XP",
+    "privacyDescription": "Découvrez comment Silug System traite vos données, les autorisations, le GPS et les alertes, et comment demander l’accès ou la suppression de vos renseignements.",
     "homeTitle": "Alarme antivol pour remorque – SILUG XP – Silug System",
     "homeDescription": "Protégez votre remorque avec SILUG XP : détection de mouvement, dissuasion active, GPS + LTE et contrôle à distance avec l’application SILUG.",
     "productTitle": "SILUG XP : alarme, GPS LTE et protection de remorque",

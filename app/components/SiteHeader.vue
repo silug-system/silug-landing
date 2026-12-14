@@ -8,11 +8,12 @@ const route = useRoute()
 const open = ref(false)
 const mounted = ref(false)
 onMounted(() => { mounted.value = true })
-const localeSwitchTarget = computed(() => {
-  const destination = switchLocalePath(locale.value === 'fr' ? 'en' : 'fr')
+const languages = [{ code: 'fr', name: 'Français' }, { code: 'en', name: 'English' }, { code: 'es', name: 'Español' }] as const
+const localeLinks = computed(() => languages.filter(language => language.code !== locale.value).map(language => {
+  const destination = switchLocalePath(language.code)
   // URL fragments are unavailable to SSR. Preserve them after hydration.
-  return mounted.value ? destination : destination.split('#')[0]
-})
+  return { ...language, to: mounted.value ? destination : destination.split('#')[0] }
+}))
 const { dark, toggleTheme } = useTheme()
 const themeIcon = ref<HTMLElement | null>(null)
 const links = [{ path: '/', key: 'home' }, { path: '/silug-xp', key: 'product' }, { path: '/reservation', key: 'reservation' }, { path: '/videos', key: 'videos' }]
@@ -34,7 +35,7 @@ watch(dark, async () => {
         <NuxtLink v-for="link in links" :key="link.key" :to="localePath(link.path)" :class="{ active: route.path === localePath(link.path) }">{{ t(`nav.${link.key}`) }}</NuxtLink>
       </nav>
       <div class="header-actions">
-        <NuxtLink :to="localeSwitchTarget" :aria-label="t('nav.language')" class="locale-switch"><Globe2 :size="16"/><span>{{ locale === 'fr' ? 'EN' : 'FR' }}</span></NuxtLink>
+        <nav class="locale-switch" :aria-label="t('nav.language')"><Globe2 :size="16" aria-hidden="true"/><NuxtLink v-for="language in localeLinks" :key="language.code" :to="language.to" :aria-label="language.name" :hreflang="language.code">{{ language.code.toUpperCase() }}</NuxtLink></nav>
         <button type="button" class="icon-button theme-button" :aria-label="t(dark ? 'nav.light' : 'nav.dark')" :aria-pressed="dark" @click="toggleTheme"><span ref="themeIcon" class="theme-icon"><Sun v-if="dark" :size="19"/><Moon v-else :size="19"/></span></button>
         <NuxtLink :to="localePath('/reservation')" class="button button-small header-cta">{{ t('nav.reserve') }}</NuxtLink>
         <button class="icon-button mobile-toggle" type="button" :aria-label="t(open ? 'nav.close' : 'nav.menu')" :aria-expanded="open" aria-controls="mobile-nav" @click="open = !open"><X v-if="open"/><Menu v-else/></button>
