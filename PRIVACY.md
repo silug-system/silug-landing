@@ -37,3 +37,5 @@ No advertising or mobile analytics integration was found in the inspected applic
 4. Complete Google Play’s Data safety form against the shipped app and deployed services, including module location, identifiers, diagnostics and SDK processing. This page does not submit or replace that form.
 
 Google requires the policy to identify the app/developer, explain data practices and provide a privacy contact and retention/deletion policy, at a public accessible URL. See [Google Play User Data policy](https://support.google.com/googleplay/android-developer/answer/10144311?hl=en). For apps with account creation, Google also requires in-app and external deletion paths; an email pathway with prominently linked instructions can serve the external resource. See [Google Play deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en).
+
+[Documentation index](../docs/README.md)

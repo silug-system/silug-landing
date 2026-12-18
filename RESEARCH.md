@@ -40,3 +40,5 @@ The original generic analytics cookie banner and GoDaddy attribution are platfor
 - Logo: `https://img1.wsimg.com/isteam/ip/934a6fe4-7e36-4393-9b5b-ad08194813da/Full_logo.png`
 - Trailer photo: `https://img1.wsimg.com/isteam/ip/934a6fe4-7e36-4393-9b5b-ad08194813da/blob-f60b423.png`; retrieved through the original provider's image crop/resize service to remove the source image's black border and reduce transfer size.
 - The app status card is an explicitly labelled illustration of capabilities described on the current site, not live device data.
+
+[Documentation index](../docs/README.md)
