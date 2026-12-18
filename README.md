@@ -1,5 +1,7 @@
 # Silug Landing
 
+> **Do not clone or pull this repository independently. Start with the [Silug workspace](https://github.com/silug-system/silug-workspace) for coordinated checkout, documentation and context.**
+
 A local rebuild of [Silug System](https://silugsystem.com), built with Nuxt 4, Vue 3, Tailwind CSS 4, Lucide icons, Nuxt i18n, TypeScript, and pnpm.
 
 ## Run
@@ -74,3 +76,5 @@ The prelaunch offer lists 30% off at CAD 1,049.99 per unit for 100 units in the 
 No analytics scripts or nonessential cookies are installed. YouTube is loaded only after the visitor presses play; it uses the privacy-enhanced embed domain. Local storage is used only for theme preference.
 
 This is a standalone local project. It does not modify the existing website or other Silug projects.
+
+[Documentation index](../docs/README.md)

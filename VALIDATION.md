@@ -100,3 +100,5 @@ This replaces the SVG-only rendering described in the preceding update.
 
 - French and English offer headings, descriptions and banner dates now state the promotion directly in Silug's voice: discount, unit price, 100-unit limit, Québec region and end date.
 - Removed visitor-facing references to an original website, advertised dates, a published process and explanatory availability commentary.
+
+[Documentation index](../docs/README.md)

@@ -55,3 +55,5 @@ Commit-message conventions and the Husky workflow are documented in [CONTRIBUTIN
 - [Google: structured data](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data)
 - [Google: image SEO](https://developers.google.com/search/docs/appearance/google-images)
 - [Nuxt i18n: SEO](https://i18n.nuxtjs.org/docs/guide/seo)
+
+[Documentation index](../docs/README.md)
