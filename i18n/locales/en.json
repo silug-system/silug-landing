@@ -93,12 +93,6 @@
       }
     }
   },
-  "announcement": {
-    "label": "SILUG XP prelaunch offer",
-    "title": "Prelaunch offer: 30% off",
-    "ended": "End date: September 25, 2026",
-    "details": "View details"
-  },
   "nav": {
     "home": "Home",
     "product": "SILUG XP",
@@ -208,8 +202,6 @@
     "price": "$1,499.99",
     "firstYear": "First year of service included",
     "monthly": "From the second year: $9.99/month for the SIM card and LTE communication, with no long-term commitment.",
-    "pastTitle": "Prelaunch offer",
-    "pastText": "SILUG XP prelaunch offer: 30% off, at $1,049.99 per unit. Limited to 100 units in the Québec region. End date: September 25, 2026.",
     "stepsTitle": "How does reservation work?",
     "step1Title": "Your request",
     "step1Text": "Complete the preorder form. No payment is required.",
@@ -253,7 +245,7 @@
     "productTitle": "SILUG XP Trailer Alarm, GPS LTE & Mobile App – Silug System",
     "productDescription": "Explore the SILUG XP device and SILUG app: motion alerts, visible and audible theft deterrence, GPS + LTE tracking and control of multiple trailers.",
     "reservationTitle": "SILUG XP Preorder, Pricing & Reservation – Silug System",
-    "reservationDescription": "See SILUG XP pricing, LTE service terms and the prelaunch offer. Prepare your trailer security reservation request with no payment at this stage.",
+    "reservationDescription": "See SILUG XP pricing and LTE service terms. Prepare your trailer security reservation request with no payment at this stage.",
     "videosTitle": "SILUG XP Trailer Alarm Video – Silug System",
     "videosDescription": "Watch the official SILUG XP video and discover Silug System’s trailer alarm and anti-theft protection, with motion detection, deterrence and remote control.",
     "imageAlt": "SILUG XP by Silug System: trailer alarm and anti-theft protection",

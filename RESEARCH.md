@@ -17,9 +17,8 @@ Reviewed December 3, 2026, using the public website and rendered browser pages.
 - LTE/GPS connectivity, AI distinction between authorized transport and attempted theft, remote arm/disarm/tracking.
 - Rugged, discreet device for construction, transport and Québec winters; Canada-wide GPS/LTE location; Bluetooth and motion sensors; automatic repulsion.
 - App capabilities: arm/disarm, instant alerts, location tracking and multiple-unit management.
-- Published price: CAD 1,499.99 per unit. Published preorder price: CAD 1,049.99 (30% off).
+- Regular price: CAD 1,499.99 per unit.
 - First year service included; CAD 9.99/month from year two for SIM/LTE, no long-term commitment.
-- Published launch offer: 100 units in the Québec region; end date September 25, 2026.
 - Original stages: request without payment, team review for first batch, emailed invoice if accepted, installation.
 - Original fields: full name, email, phone, optional company, city, quantity, optional email updates.
 - Phone: (418) 573-8872.
@@ -29,7 +28,7 @@ Reviewed December 3, 2026, using the public website and rendered browser pages.
 
 The redesign preserves the four-page structure and reorganizes the product narrative for clarity. French copy is lightly edited; English provides equivalent translations. Repeated content is reused across the homepage and product page without adding new capability claims. No testimonials, customer counts, ratings, warranty promises, app-store links or technical specifications were invented.
 
-The published promotion is already past its end date. Its details remain visible in a historical offer panel rather than an active promotional banner. The regular price is labelled CAD, and visitors are asked to confirm current pricing/availability with Silug.
+The owner confirmed that the prelaunch promotion is no longer offered. Its banner, historical offer panel, discounted price and metadata references have been removed in French, English and Spanish. The regular price is labelled CAD.
 
 The original site uses GoDaddy form handling and reCAPTCHA. No submission credentials or supported backend contract were supplied. The new form therefore provides validation and a summary, then directs visitors to the live official form to complete their request. It never claims that a local summary has been sent.
 

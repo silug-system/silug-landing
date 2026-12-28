@@ -39,9 +39,7 @@ The four hero sections use the supplied Vue Bits Topography renderer with explic
 
 The renderer is loaded on first visibility after page load and an idle opportunity and pauses while scrolling, offscreen, during theme transitions and when the tab is hidden. Pausing cancels queued frames and timers. Unmounting disposes observers, listeners and GPU resources. A precomputed contour SVG is shown while the renderer loads, when WebGL is unavailable, for reduced-motion preferences, or without JavaScript. The terrain follows the light/dark palette.
 
-The top announcement bar presents the SILUG XP prelaunch offer and its end date, with a localized link to the reservation page's offer details.
-
-The offer panel has a restrained accent border, discount label and larger body text. Following the banner link adds a soft outline around this panel. Both languages present the discount, unit price, quantity, region and end date directly in Silug's voice.
+The header links directly to the reservation page. The expired prelaunch offer and its announcement banner have been removed in all three languages.
 
 The page scrollbar overlays the content with a transparent background, so banners and section backgrounds extend to the right edge without a reserved gutter. Its thumb appears during scrolling, with scroll keys or when the pointer approaches the edge, then fades after 900 ms of inactivity. Dragging and keyboard controls remain available. Nested scroll areas keep thin native scrollbars. Without JavaScript or with forced-color preferences, the page retains its native scrollbar.
 
@@ -71,7 +69,7 @@ The reservation page validates the six contact/order fields, optional additional
 
 Research performed December 3, 2026. See [RESEARCH.md](RESEARCH.md) for the source inventory and content decisions. The original logo, trailer photo and YouTube video are retained. The app-style illustration is clearly labelled and is not a screenshot of a production application.
 
-The prelaunch offer lists 30% off at CAD 1,049.99 per unit for 100 units in the Québec region, with an end date of September 25, 2026. Regular pricing and SIM/LTE service terms are also retained.
+The reservation page lists the regular price of CAD 1,499.99 per unit, with first-year service included and CAD 9.99/month for SIM/LTE from year two. No prelaunch discount is offered or calculated.
 
 No analytics scripts or nonessential cookies are installed. YouTube is loaded only after the visitor presses play; it uses the privacy-enhanced embed domain. Local storage is used only for theme preference.
 

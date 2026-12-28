@@ -93,12 +93,6 @@
       }
     }
   },
-  "announcement": {
-    "label": "Offre de prélancement SILUG XP",
-    "title": "Offre de prélancement : 30 % de réduction",
-    "ended": "Date de fin : 25 septembre 2026",
-    "details": "Voir les détails"
-  },
   "nav": {
     "home": "Accueil",
     "product": "SILUG XP",
@@ -208,8 +202,6 @@
     "price": "1 499,99 $",
     "firstYear": "Première année de service incluse",
     "monthly": "Dès la deuxième année : 9,99 $/mois pour la carte SIM et la communication LTE, sans engagement à long terme.",
-    "pastTitle": "Offre de prélancement",
-    "pastText": "Offre de prélancement SILUG XP : 30 % de réduction, soit 1 049,99 $ par unité. Offre limitée à 100 unités dans la région de Québec. Date de fin : 25 septembre 2026.",
     "stepsTitle": "Comment se déroule la réservation ?",
     "step1Title": "Votre demande",
     "step1Text": "Remplissez le formulaire de précommande. Aucun paiement n’est requis.",
@@ -253,7 +245,7 @@
     "productTitle": "SILUG XP : alarme, GPS LTE et protection de remorque",
     "productDescription": "Découvrez le boîtier SILUG XP et l’application SILUG : alerte de mouvement, dissuasion sonore et visible, GPS + LTE et gestion de plusieurs remorques.",
     "reservationTitle": "Précommande SILUG XP : prix et réservation – Silug System",
-    "reservationDescription": "Consultez le prix, le service LTE et l’offre de prélancement SILUG XP. Préparez votre demande de réservation, sans paiement à cette étape.",
+    "reservationDescription": "Consultez le prix de SILUG XP et les conditions du service LTE. Préparez votre demande de réservation, sans paiement à cette étape.",
     "videosTitle": "Vidéo SILUG XP : alarme antivol pour remorque – Silug System",
     "videosDescription": "Découvrez SILUG XP en vidéo : le système d’alarme et d’antivol pour remorque de Silug System, avec détection, dissuasion et contrôle à distance.",
     "imageAlt": "SILUG XP de Silug System : système d’alarme et antivol pour remorque",
