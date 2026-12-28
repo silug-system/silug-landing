@@ -28,7 +28,6 @@ watch(dark, async () => {
 
 <template>
   <header class="site-header" @keydown.esc="open = false">
-    <SiteAnnouncement/>
     <div class="shell header-inner">
       <NuxtLink :to="localePath('/')" class="brand" aria-label="Silug System"><img src="/images/silug-logo.png" alt="SILUG SYSTEM" width="150" height="63"></NuxtLink>
       <nav class="desktop-nav" :aria-label="t('nav.menu')">
